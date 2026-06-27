@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1" />
+  <title>💖 A Sign For You This Valentine's</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&family=Playfair+Display:wght@700;900&family=Pacifico&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      background: #111;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Nunito', sans-serif;
+      overflow: hidden;
+    }
+
+    /* ── PHONE WRAPPER ── */
+    .phone {
+      width: min(390px, 100vw);
+      height: min(780px, 100svh);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      border-radius: 0;
+    }
+
+    /* ── TOP BLACK BANNER ── */
+    .top-banner {
+      background: #000;
+      padding: 22px 24px 20px;
+      flex-shrink: 0;
+      text-align: center;
+    }
+
+    .top-banner h1 {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1.55rem;
+      color: #fff;
+      line-height: 1.3;
+      letter-spacing: -.3px;
+    }
+
+    .banner-icons {
+      margin-top: 8px;
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* ── CREAM CONTENT AREA ── */
+    .content {
+      flex: 1;
+      background: linear-gradient(160deg, #fdf5ee 0%, #fdeae8 50%, #fdf0f5 100%);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ── SCREENS ── */
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 28px;
+      animation: screenIn .5s cubic-bezier(.34, 1.4, .64, 1) both;
+    }
+
+    .screen.active {
+      display: flex
+    }
+
+    @keyframes screenIn {
+      from {
+        opacity: 0;
+        transform: translateY(28px) scale(.96)
+      }
+
+      to {
+        opacity: 1;
+        transform: none
+      }
+    }
+
+    /* ════════════════════════
+   SCREEN 1 — MUSIC PLAYER
+   ════════════════════════ */
+    .music-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 0;
+      width: 100%;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .bear-left,
+    .bear-right {
+      font-size: 3.8rem;
+      flex-shrink: 0;
+      animation: bearSway 2.5s ease-in-out infinite;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+    }
+
+    .bear-right {
+      animation-direction: reverse;
+      animation-delay: .4s
+    }
+
+    .music-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 14px;
+      width: 155px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.08);
+      position: relative;
+      z-index: 2;
+      flex-shrink: 0;
+    }
+
+    .album-art {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, #c9c0bb, #9c9390);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.8rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .vinyl-spin {
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      background: conic-gradient(from 0deg, rgba(0, 0, 0, .06) 0%, transparent 40%, rgba(0, 0, 0, .04) 60%, transparent 100%);
+      animation: vinylSpin 4s linear infinite;
+    }
+
+    @keyframes vinylSpin {
+      from {
+        transform: rotate(0)
+      }
+
+      to {
+        transform: rotate(360deg)
+      }
+    }
+
+    .song-name {
+      font-size: .65rem;
+      font-weight: 800;
+      color: #5c4a42;
+      text-align: center;
+      letter-spacing: .5px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .progress-bar {
+      height: 3px;
+      background: #e8ddd9;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 38%;
+      background: linear-gradient(90deg, #d4877a, #c0606a);
+      border-radius: 4px;
+      animation: progressMove 8s linear infinite;
+    }
+
+    @keyframes progressMove {
+      0% {
+        width: 38%
+      }
+
+      100% {
+        width: 95%
+      }
+    }
+
+    .player-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 1rem;
+    }
+
+    .ctrl-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .7rem;
+      background: transparent;
+      color: #5c4a42;
+      transition: transform .15s ease;
+    }
+
+    .ctrl-btn.play {
+      background: #1a0a10;
+      color: #fff;
+      font-size: .75rem;
+      width: 30px;
+      height: 30px;
+    }
+
+    .ctrl-btn:hover {
+      transform: scale(1.15)
+    }
+
+    @keyframes bearSway {
+
+      0%,
+      100% {
+        transform: rotate(-5deg) translateY(0)
+      }
+
+      50% {
+        transform: rotate(5deg) translateY(-6px)
+      }
+    }
+
+    /* ════════════════════════
+   SCREEN 2 — PROPOSAL
+   ════════════════════════ */
+    .q-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      color: #1a0a10;
+      line-height: 1.25;
+      margin-bottom: 4px;
+      text-align: left;
+      align-self: flex-start;
+    }
+
+    .question-marks {
+      font-size: 1.4rem;
+      text-align: center;
+      margin-bottom: 4px;
+      animation: qFloat 1.5s ease-in-out infinite;
+      letter-spacing: 4px;
+      color: #1a0a10;
+    }
+
+    @keyframes qFloat {
+
+      0%,
+      100% {
+        transform: translateY(0)
+      }
+
+      50% {
+        transform: translateY(-6px)
+      }
+    }
+
+    .chick-char {
+      font-size: 5.5rem;
+      margin-bottom: 24px;
+      display: block;
+      animation: chickBounce 2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1));
+    }
+
+    @keyframes chickBounce {
+
+      0%,
+      100% {
+        transform: translateY(0) rotate(-3deg)
+      }
+
+      50% {
+        transform: translateY(-12px) rotate(3deg)
+      }
+    }
+
+    .btn-row {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      position: relative;
+      min-height: 56px;
+    }
+
+    .dark-btn {
+      background: #1a0a10;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 12px 28px;
+      border-radius: 50px;
+      transition: transform .2s cubic-bezier(.34, 1.56, .64, 1), box-shadow .2s ease, font-size .5s cubic-bezier(.34, 1.56, .64, 1), padding .5s cubic-bezier(.34, 1.56, .64, 1);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .dark-btn:hover {
+      transform: scale(1.06) translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.28)
+    }
+
+    .dark-btn:active {
+      transform: scale(.95)
+    }
+
+    /* YES button — grows */
+    #yes-btn {
+      background: #1a0a10;
+      font-size: 1rem;
+      padding: 12px 28px;
+    }
+
+    /* NO button — runs away */
+    #no-btn {
+      position: fixed !important;
+      transition: left .3s cubic-bezier(.34, 1.56, .64, 1),
+        top .3s cubic-bezier(.34, 1.56, .64, 1),
+        font-size .5s ease,
+        opacity .5s ease,
+        padding .5s ease;
+      display: none;
+    }
+
+    /* ════════════════════════
+   SCREEN 3 — YES SUCCESS
+   ════════════════════════ */
+    .blob-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+
+    .blob-char {
+      font-size: 6rem;
+      animation: blobFloat 2.5s ease-in-out infinite;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.08));
+    }
+
+    @keyframes blobFloat {
+
+      0%,
+      100% {
+        transform: translateY(0) scale(1)
+      }
+
+      50% {
+        transform: translateY(-14px) scale(1.05)
+      }
+    }
+
+    .hello-tag {
+      position: absolute;
+      top: -20px;
+      right: -30px;
+      font-family: 'Nunito', sans-serif;
+      font-size: .8rem;
+      font-weight: 800;
+      color: #5c4a42;
+      background: transparent;
+      transform: rotate(10deg);
+      pointer-events: none;
+    }
+
+    .success-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 2rem;
+      color: #1a0a10;
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .success-msg-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #c0606a;
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .next-btn {
+      background: #1a0a10;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: .9rem;
+      padding: 12px 32px;
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+
+    .next-btn:hover {
+      transform: scale(1.06) translateY(-2px);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, .28)
+    }
+
+    /* ════════════════════════
+   SCREEN 4 — GIFT
+   ════════════════════════ */
+    .gift-stage {
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .gift-item {
+      font-size: 5.5rem;
+      animation: giftPop .6s cubic-bezier(.34, 1.56, .64, 1) both;
+      filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .12));
+    }
+
+    .gift-item:nth-child(1) {
+      animation-delay: .1s
+    }
+
+    .gift-item:nth-child(2) {
+      animation-delay: .3s;
+      font-size: 4.5rem
+    }
+
+    @keyframes giftPop {
+      from {
+        transform: scale(0) rotate(-15deg);
+        opacity: 0
+      }
+
+      to {
+        transform: scale(1) rotate(0);
+        opacity: 1
+      }
+    }
+
+    .gift-text {
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #3d1a25;
+      margin-bottom: 28px;
+      text-align: center;
+      letter-spacing: .3px;
+    }
+
+    .go-back-btn {
+      background: #1a0a10;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: .9rem;
+      padding: 12px 28px;
+      border-radius: 50px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .2);
+      transition: transform .2s ease;
+    }
+
+    .go-back-btn:hover {
+      transform: scale(1.06) translateY(-2px)
+    }
+
+    /* ── SHARED ── */
+    .screen-btn-row {
+      margin-top: 10px;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* no-count pill */
+    .no-count-pill {
+      font-size: .75rem;
+      font-weight: 800;
+      color: #8b4a5a;
+      text-align: center;
+      margin-top: 10px;
+      min-height: 1em;
+      opacity: 0;
+      transition: opacity .3s;
+    }
+
+    .no-count-pill.show {
+      opacity: 1
+    }
+
+    /* love meter */
+    .love-meter {
+      display: none;
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .love-meter-label {
+      font-size: .65rem;
+      font-weight: 800;
+      color: #9b4a5a;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+      margin-bottom: 5px;
+    }
+
+    .love-track {
+      height: 6px;
+      background: rgba(180, 100, 120, .15);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .love-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #e8808e, #c0606a);
+      transition: width .6s cubic-bezier(.34, 1.56, .64, 1);
+    }
+
+    /* ── FLOATING HEARTS ── */
+    .fheart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 900;
+      font-size: var(--fs);
+      animation: fhFloat var(--dur) var(--dl) linear both;
+      opacity: 0;
+      left: var(--x);
+    }
+
+    @keyframes fhFloat {
+      0% {
+        transform: translateY(110vh) scale(.5) rotate(-10deg);
+        opacity: 0
+      }
+
+      8% {
+        opacity: .85
+      }
+
+      90% {
+        opacity: .4
+      }
+
+      100% {
+        transform: translateY(-8vh) scale(1.1) rotate(15deg);
+        opacity: 0
+      }
+    }
+
+    /* ── CONFETTI CANVAS ── */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 800;
+      display: none;
+    }
+
+    /* ── RIPPLE ── */
+    .ripple {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .4);
+      transform: scale(0);
+      animation: rippleOut .5s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rippleOut {
+      to {
+        transform: scale(4);
+        opacity: 0
+      }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media(max-height:700px) {
+      .top-banner {
+        padding: 16px 24px 14px
+      }
+
+      .top-banner h1 {
+        font-size: 1.3rem
+      }
+
+      .chick-char {
+        font-size: 4.5rem
+      }
+
+      .gift-item {
+        font-size: 4.5rem
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <div class="phone">
+
+    <!-- ── TOP BANNER ── -->
+    <div class="top-banner">
+      <h1>This is your sign to do<br />better this Valentine's</h1>
+      <div class="banner-icons">
+        <span>🐻</span>
+        <span>🩷</span>
+      </div>
+    </div>
+
+    <!-- ── CONTENT AREA ── -->
+    <div class="content">
+
+      <!-- ═══ SCREEN 1: MUSIC PLAYER ═══ -->
+      <div class="screen active" id="screen-music">
+        <div class="music-stage">
+          <span class="bear-left">🐻</span>
+          <div class="music-card">
+            <div class="album-art">
+              <div class="vinyl-spin"></div>
+              <span style="position:relative;z-index:1">🎵</span>
+            </div>
+            <div class="song-name">Kind of a Feather</div>
+            <div class="progress-bar">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="player-controls">
+              <button class="ctrl-btn" onclick="null">⏮</button>
+              <button class="ctrl-btn play" onclick="goToScreen('screen-proposal')">▶</button>
+              <button class="ctrl-btn" onclick="null">⏭</button>
+            </div>
+          </div>
+          <span class="bear-right">🐻</span>
+        </div>
+        <div class="screen-btn-row">
+          <button class="next-btn" onclick="goToScreen('screen-proposal')">Get Started →</button>
+        </div>
+      </div>
+
+      <!-- ═══ SCREEN 2: PROPOSAL ═══ -->
+      <div class="screen" id="screen-proposal">
+        <p class="q-text">Will You Be My<br />Valentine?</p>
+        <p class="question-marks" id="q-marks">❓❓</p>
+        <span class="chick-char" id="chick">🐥</span>
+
+        <div class="love-meter" id="love-meter">
+          <div class="love-meter-label">💕 Love Resistance</div>
+          <div class="love-track">
+            <div class="love-fill" id="love-fill"></div>
+          </div>
+        </div>
+        <p class="no-count-pill" id="no-count"></p>
+
+        <div class="btn-row" id="btn-row">
+          <button class="dark-btn" id="yes-btn" onclick="handleYes(event)">Yes 💕</button>
+        </div>
+      </div>
+
+      <!-- ═══ SCREEN 3: SUCCESS ═══ -->
+      <div class="screen" id="screen-success">
+        <div class="blob-wrap">
+          <span class="blob-char">🥰</span>
+          <span class="hello-tag">hello !</span>
+        </div>
+        <p class="success-name">Babe!</p>
+        <p class="success-msg-text">Happy Valentine's Day 🌹</p>
+        <button class="next-btn" onclick="goToScreen('screen-gift')">See Your Gift 🎁</button>
+      </div>
+
+      <!-- ═══ SCREEN 4: GIFT ═══ -->
+      <div class="screen" id="screen-gift">
+        <div class="gift-stage">
+          <span class="gift-item">💐</span>
+          <span class="gift-item">🧁</span>
+        </div>
+        <p class="gift-text">Got This For You &lt;3</p>
+        <button class="go-back-btn" onclick="restartAll()">Go Back ↩</button>
+      </div>
+
+    </div><!-- /content -->
+  </div><!-- /phone -->
+
+  <!-- Fixed NO button (lives outside card, runs from cursor) -->
+  <button class="dark-btn" id="no-btn" onclick="handleNo()">No 😐</button>
+
+  <script>
+    // ═══════════════════════════════
+    //  SCREEN NAVIGATION
+    // ═══════════════════════════════
+    function goToScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => {
+        s.classList.remove('active');
+        s.style.display = '';
+      });
+      const next = document.getElementById(id);
+      next.classList.add('active');
+
+      // show/hide No button only on proposal screen
+      if (id === 'screen-proposal' && noBtnPlaced) {
+        noBtn.style.display = 'block';
+        noBtn.style.opacity = (noCount / MAX_NO) > 0 ? String(1 - (noCount / MAX_NO) * 0.6) : '1';
+      } else {
+        noBtn.style.display = 'none';
+      }
+    }
+
+    // ═══════════════════════════════
+    //  STATE
+    // ═══════════════════════════════
+    let noCount = 0;
+    const MAX_NO = 8;
+    let noBtnPlaced = false;
+    const noBtn = document.getElementById('no-btn');
+    noBtn.style.display = 'none';
+
+    // ═══════════════════════════════
+    //  PLACE NO BUTTON (after yes renders)
+    // ═══════════════════════════════
+    function placeNoBtn() {
+      const yesR = document.getElementById('yes-btn').getBoundingClientRect();
+      noBtn.style.left = (yesR.right + 22) + 'px';
+      noBtn.style.top = yesR.top + 'px';
+      noBtn.style.display = 'block';
+      noBtnPlaced = true;
+    }
+
+    // Place No btn when proposal screen is shown
+    const propScreen = document.getElementById('screen-proposal');
+    const propObs = new MutationObserver(() => {
+      if (propScreen.classList.contains('active') && !noBtnPlaced) {
+        setTimeout(placeNoBtn, 350);
+      }
+    });
+    propObs.observe(propScreen, { attributes: true, attributeFilter: ['class'] });
+
+    // ═══════════════════════════════
+    //  NO BUTTON — RUNS FROM CURSOR
+    // ═══════════════════════════════
+    document.addEventListener('mousemove', e => {
+      if (!noBtnPlaced || noCount >= MAX_NO) return;
+      if (!document.getElementById('screen-proposal').classList.contains('active')) return;
+      const r = noBtn.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dx = cx - e.clientX, dy = cy - e.clientY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      if (dist < 140) {
+        const flee = 170 / Math.max(dist, 1);
+        let nx = cx + dx * flee, ny = cy + dy * flee;
+        const w = r.width, h = r.height;
+        nx = Math.max(w / 2 + 8, Math.min(window.innerWidth - w / 2 - 8, nx));
+        ny = Math.max(h / 2 + 8, Math.min(window.innerHeight - h / 2 - 8, ny));
+        noBtn.style.left = (nx - w / 2) + 'px';
+        noBtn.style.top = (ny - h / 2) + 'px';
+      }
+    });
+    document.addEventListener('touchmove', e => {
+      if (!noBtnPlaced || noCount >= MAX_NO) return;
+      const t = e.touches[0];
+      document.dispatchEvent(new MouseEvent('mousemove', { clientX: t.clientX, clientY: t.clientY }));
+    }, { passive: true });
+
+    // ═══════════════════════════════
+    //  HANDLE NO
+    // ═══════════════════════════════
+    const noPhrases = ['❓❓❓', '😱❓', '😢❓', '💔❓', '🥺❓', '😭❓', '🙏❓', '❤️❓'];
+    const noChicks = ['🐥', '😿', '🙀', '😢', '🥺', '😭', '😤', '😻'];
+    const noSubs = [
+      'She said no 1 time… the Yes button is watching 👀',
+      'No 2 times… my heart hurts 💔',
+      'No 3 times… please… 🥺',
+      'No 4 times… I won\'t give up! 💕',
+      'No 5 times… Love is patient 🌹',
+      'No 6 times… getting embarrassing 😭',
+      'No 7 times… just click YES already! 😤',
+      'No 8 times… the YES button is a galaxy now 🌌'
+    ];
+    const yesSizes = ['1rem', '1.15rem', '1.35rem', '1.55rem', '1.85rem', '2.1rem', '2.5rem', '3rem'];
+    const yesPads = ['12px 28px', '13px 36px', '14px 46px', '16px 58px', '18px 72px', '20px 88px', '22px 108px', '24px 130px'];
+    const noSizes = ['1rem', '0.9rem', '0.8rem', '0.7rem', '0.6rem', '0.5rem', '0.42rem', '0.35rem'];
+
+    function handleNo() {
+      noCount = Math.min(noCount + 1, MAX_NO);
+
+      // chick expression
+      const chick = document.getElementById('chick');
+      chick.style.animation = 'none'; void chick.offsetWidth;
+      chick.textContent = noChicks[noCount - 1] || '😻';
+      chick.style.animation = '';
+
+      // question marks
+      document.getElementById('q-marks').textContent = noPhrases[noCount - 1] || '❓';
+
+      // love meter
+      const lm = document.getElementById('love-meter');
+      lm.style.display = 'block';
+      setTimeout(() => document.getElementById('love-fill').style.width = `${(noCount / MAX_NO) * 100}%`, 50);
+
+      // counter
+      const nc = document.getElementById('no-count');
+      nc.textContent = noSubs[noCount - 1] || noSubs[MAX_NO - 1];
+      nc.classList.add('show');
+
+      // grow yes
+      const yes = document.getElementById('yes-btn');
+      yes.style.fontSize = yesSizes[noCount - 1];
+      yes.style.padding = yesPads[noCount - 1];
+
+      // shrink no
+      noBtn.style.fontSize = noSizes[noCount - 1] || '0.35rem';
+      noBtn.style.padding = '8px 18px';
+      noBtn.style.opacity = String(Math.max(0.25, 1 - (noCount - 1) * 0.1));
+
+      if (noCount >= MAX_NO) {
+        noBtn.style.opacity = '0';
+        noBtn.style.pointerEvents = 'none';
+        setTimeout(() => noBtn.style.display = 'none', 500);
+      }
+    }
+
+    // ═══════════════════════════════
+    //  HANDLE YES
+    // ═══════════════════════════════
+    function handleYes(e) {
+      // ripple effect
+      const btn = document.getElementById('yes-btn');
+      const r = btn.getBoundingClientRect();
+      const rpl = document.createElement('div');
+      rpl.className = 'ripple';
+      rpl.style.width = rpl.style.height = Math.max(r.width, r.height) * 2 + 'px';
+      rpl.style.left = -Math.max(r.width, r.height) / 2 + 'px';
+      rpl.style.top = -Math.max(r.width, r.height) / 2 + 'px';
+      btn.appendChild(rpl);
+      setTimeout(() => rpl.remove(), 600);
+
+      noBtn.style.display = 'none';
+      startConfetti();
+      burstHearts(30);
+      setTimeout(() => goToScreen('screen-success'), 300);
+    }
+
+    // ═══════════════════════════════
+    //  RESTART
+    // ═══════════════════════════════
+    function restartAll() {
+      noCount = 0; noBtnPlaced = false;
+      stopConfetti();
+
+      noBtn.style.display = 'none';
+      noBtn.style.opacity = '1';
+      noBtn.style.fontSize = '1rem';
+      noBtn.style.padding = '12px 28px';
+      noBtn.style.pointerEvents = 'auto';
+
+      document.getElementById('yes-btn').style.fontSize = '1rem';
+      document.getElementById('yes-btn').style.padding = '12px 28px';
+      document.getElementById('chick').textContent = '🐥';
+      document.getElementById('q-marks').textContent = '❓❓';
+      document.getElementById('no-count').classList.remove('show');
+      document.getElementById('love-meter').style.display = 'none';
+      document.getElementById('love-fill').style.width = '0%';
+
+      goToScreen('screen-music');
+    }
+
+    // ═══════════════════════════════
+    //  CONFETTI
+    // ═══════════════════════════════
+    let confRAF, confActive = false;
+    function startConfetti() {
+      const cv = document.getElementById('confetti-canvas');
+      cv.style.display = 'block';
+      const ctx = cv.getContext('2d');
+      cv.width = window.innerWidth; cv.height = window.innerHeight;
+      const colors = ['#e91e63', '#f06292', '#ff8f00', '#ffd700', '#fff', '#ffb3d1', '#c2185b'];
+      const pts = [];
+      for (let i = 0; i < 180; i++) {
+        const fromL = Math.random() < .5;
+        pts.push({
+          x: fromL ? 0 : cv.width, y: cv.height * .5 + Math.random() * cv.height * .5,
+          vx: (fromL ? 1 : -1) * (7 + Math.random() * 12), vy: -(9 + Math.random() * 15),
+          w: 5 + Math.random() * 9, h: 3 + Math.random() * 6,
+          angle: Math.random() * 360, spin: (Math.random() - .5) * 10,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          alpha: 1
+        });
+      }
+      confActive = true;
+      function frame() {
+        if (!confActive) { ctx.clearRect(0, 0, cv.width, cv.height); cv.style.display = 'none'; return; }
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        let alive = false;
+        pts.forEach(p => {
+          p.vy += .3; p.x += p.vx; p.y += p.vy; p.angle += p.spin;
+          p.alpha = Math.max(0, p.alpha - (p.y > cv.height ? .03 : .001));
+          if (p.alpha > 0) alive = true;
+          ctx.save(); ctx.globalAlpha = p.alpha;
+          ctx.translate(p.x, p.y); ctx.rotate(p.angle * Math.PI / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confRAF = alive ? requestAnimationFrame(frame) : (stopConfetti(), null);
+      }
+      if (confRAF) cancelAnimationFrame(confRAF);
+      frame();
+      setTimeout(stopConfetti, 5500);
+    }
+    function stopConfetti() {
+      confActive = false;
+      if (confRAF) cancelAnimationFrame(confRAF);
+      const cv = document.getElementById('confetti-canvas');
+      cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+      cv.style.display = 'none';
+    }
+
+    // ═══════════════════════════════
+    //  BURST HEARTS
+    // ═══════════════════════════════
+    function burstHearts(n) {
+      const e = ['💕', '💖', '💗', '💓', '❤️', '🌹', '✨', '🌸', '💝'];
+      for (let i = 0; i < n; i++) {
+        setTimeout(() => {
+          const el = document.createElement('div');
+          el.className = 'fheart';
+          el.textContent = e[Math.floor(Math.random() * e.length)];
+          el.style.setProperty('--fs', (0.8 + Math.random() * 1.6) + 'rem');
+          el.style.setProperty('--dur', (5 + Math.random() * 6) + 's');
+          el.style.setProperty('--dl', '0s');
+          el.style.setProperty('--x', Math.random() * 100 + 'vw');
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 12000);
+        }, Math.random() * 1200);
+      }
+    }
+
+    // Persistent gentle hearts
+    (function initHearts() {
+      const e = ['💕', '💖', '💗', '🌸', '✨'];
+      for (let i = 0; i < 14; i++) {
+        const el = document.createElement('div');
+        el.className = 'fheart';
+        el.textContent = e[Math.floor(Math.random() * e.length)];
+        el.style.setProperty('--fs', (0.6 + Math.random() * 1) + 'rem');
+        el.style.setProperty('--dur', (8 + Math.random() * 12) + 's');
+        el.style.setProperty('--dl', (Math.random() * 14) + 's');
+        el.style.setProperty('--x', Math.random() * 100 + 'vw');
+        el.style.animationIterationCount = 'infinite';
+        document.body.appendChild(el);
+      }
+    })();
+  </script>
+</body>
+
+</html>
